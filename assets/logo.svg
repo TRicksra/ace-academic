@@ -1,0 +1,45 @@
+<svg width="320" height="80" viewBox="0 0 320 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ace Academic Solutions logo">
+  <defs>
+    <linearGradient id="markGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00D4E0"/>
+      <stop offset="1" stop-color="#0A2540"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Icon: gear ring with graduation cap inside -->
+  <g transform="translate(40,40)">
+    <!-- gear teeth -->
+    <g fill="#0A2540">
+      <g id="tooth">
+        <rect x="-3.2" y="-34" width="6.4" height="9" rx="1.5"/>
+      </g>
+      <use href="#tooth" transform="rotate(45)"/>
+      <use href="#tooth" transform="rotate(90)"/>
+      <use href="#tooth" transform="rotate(135)"/>
+      <use href="#tooth" transform="rotate(180)"/>
+      <use href="#tooth" transform="rotate(225)"/>
+      <use href="#tooth" transform="rotate(270)"/>
+      <use href="#tooth" transform="rotate(315)"/>
+    </g>
+    <!-- gear body -->
+    <circle r="28" fill="url(#markGrad)"/>
+    <circle r="20" fill="#FFFFFF"/>
+
+    <!-- graduation cap -->
+    <g transform="translate(0,-1)">
+      <!-- mortarboard -->
+      <polygon points="0,-11 17,-3 0,5 -17,-3" fill="#0A2540"/>
+      <!-- cap base -->
+      <path d="M -9 1 L 0 4.7 L 9 1 L 9 8 C 9 11 4.5 13 0 13 C -4.5 13 -9 11 -9 8 Z" fill="#1E2A38"/>
+      <!-- tassel -->
+      <line x1="17" y1="-3" x2="17" y2="9" stroke="#FF7A00" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="17" cy="10.5" r="2.2" fill="#FF7A00"/>
+    </g>
+  </g>
+
+  <!-- Wordmark -->
+  <g transform="translate(82,0)">
+    <text x="0" y="38" font-family="'Poppins','Segoe UI',sans-serif" font-size="26" font-weight="700" fill="#0A2540" letter-spacing="-0.5">Ace<tspan fill="#00A9B8"> Academic</tspan></text>
+    <text x="1" y="58" font-family="'Poppins','Segoe UI',sans-serif" font-size="13" font-weight="600" fill="#FF7A00" letter-spacing="3.2">SOLUTIONS</text>
+  </g>
+</svg>

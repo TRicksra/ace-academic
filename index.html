@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ace Academic Solutions — Tutoring, Study Coaching & Exam Prep</title>
+<meta name="description" content="Ace Academic Solutions provides legitimate academic support: tutoring, study planning, practice assessments, nursing and GED exam prep, and academic coaching.">
+<link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A2540;
+    --navy-2:#0D2E4E;
+    --charcoal:#1E2A38;
+    --white:#FFFFFF;
+    --cyan:#00D4E0;
+    --cyan-ink:#00818C;   /* darker cyan for text contrast on white */
+    --orange:#FF7A00;
+    --slate:#5A6B7B;
+    --mist:#EEF3F8;
+    --line:#D7E0EA;
+    --ink:#132234;
+    --radius:16px;
+    --shadow:0 12px 34px rgba(10,37,64,.10);
+    --shadow-lg:0 22px 60px rgba(10,37,64,.18);
+    --maxw:1180px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,'Segoe UI',sans-serif;
+    color:var(--ink);
+    background:var(--white);
+    line-height:1.6;
+  }
+  h1,h2,h3,.brand,.btn,.eyebrow{font-family:'Poppins','Segoe UI',sans-serif;}
+  img,svg{max-width:100%;display:block;}
+  a{color:inherit;}
+
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    color:var(--cyan-ink);font-weight:700;letter-spacing:3px;
+    text-transform:uppercase;font-size:.78rem;margin:0 0 12px;
+  }
+  section{padding:90px 0;}
+  h2.section-title{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.5px;margin:0 0 14px;color:var(--navy);}
+  .section-lead{max-width:640px;color:var(--slate);font-size:1.06rem;margin:0 0 46px;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:0;
+    font-weight:700;font-size:1rem;padding:15px 28px;border-radius:40px;
+    text-decoration:none;transition:transform .15s ease, box-shadow .15s ease, background .2s;
+  }
+  .btn-primary{background:var(--orange);color:var(--navy);box-shadow:0 8px 22px rgba(255,122,0,.32);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(255,122,0,.42);}
+  .btn-ghost{background:transparent;color:var(--white);border:2px solid rgba(255,255,255,.4);}
+  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
+  .btn-cyan{background:var(--cyan);color:var(--navy);}
+  .btn-cyan:hover{transform:translateY(-2px);}
+  :focus-visible{outline:3px solid var(--orange);outline-offset:3px;border-radius:6px;}
+
+  /* ---------- Header / Nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;background:rgba(10,37,64,.96);
+    backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:var(--maxw);margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--white);font-weight:700;font-size:1.15rem;text-decoration:none;}
+  .brand img{width:42px;height:42px;}
+  .brand span b{color:var(--cyan);}
+  .nav-links{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0;}
+  .nav-links a{
+    color:#D6E2EF;text-decoration:none;font-weight:500;font-size:.95rem;
+    padding:9px 14px;border-radius:8px;transition:color .2s,background .2s;
+  }
+  .nav-links a:hover{color:var(--white);background:rgba(255,255,255,.08);}
+  .nav-links .btn{padding:11px 20px;margin-left:8px;}
+  .nav-toggle{display:none;background:transparent;border:0;cursor:pointer;padding:8px;}
+  .nav-toggle span{display:block;width:26px;height:3px;background:var(--white);border-radius:3px;margin:5px 0;transition:.3s;}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 500px at 85% -10%, rgba(0,212,224,.20), transparent 60%),
+      linear-gradient(160deg,var(--navy),var(--navy-2) 55%,var(--charcoal));
+    color:var(--white);padding:96px 0 108px;position:relative;overflow:hidden;
+  }
+  .hero::after{
+    content:"";position:absolute;right:-160px;top:-160px;width:520px;height:520px;
+    border:2px solid rgba(0,212,224,.25);border-radius:50%;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;position:relative;z-index:2;}
+  .hero h1{font-size:clamp(2.4rem,5.5vw,4rem);line-height:1.04;font-weight:800;letter-spacing:-1.5px;margin:14px 0 20px;}
+  .hero h1 .hl{color:var(--orange);}
+  .hero p.lead{font-size:1.18rem;color:#C9D6E3;max-width:520px;margin:0 0 34px;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;}
+  .hero-stats{display:flex;gap:34px;margin-top:44px;}
+  .hero-stats div b{display:block;font-family:'Poppins';font-size:1.9rem;font-weight:800;color:var(--cyan);}
+  .hero-stats div span{font-size:.86rem;color:#9DB2C7;}
+  .hero-card{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+    border-radius:24px;padding:30px;box-shadow:var(--shadow-lg);backdrop-filter:blur(4px);
+  }
+  .hero-card h3{margin:0 0 6px;font-size:1.15rem;}
+  .hero-card p{color:#B8C7D8;font-size:.95rem;margin:0 0 22px;}
+  .mini-row{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid rgba(255,255,255,.12);}
+  .mini-row .dot{width:38px;height:38px;border-radius:10px;background:rgba(0,212,224,.16);display:grid;place-items:center;color:var(--cyan);font-weight:700;flex:none;}
+  .mini-row small{color:#9DB2C7;display:block;}
+
+  /* ---------- Trust bar ---------- */
+  .trust{background:var(--mist);padding:26px 0;}
+  .trust .wrap{display:flex;flex-wrap:wrap;gap:14px 40px;align-items:center;justify-content:center;color:var(--slate);font-weight:600;font-size:.92rem;}
+  .trust b{color:var(--cyan-ink);}
+
+  /* ---------- About ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .about-grid ul{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:16px;}
+  .about-grid li{display:flex;gap:14px;align-items:flex-start;}
+  .check{flex:none;width:28px;height:28px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-weight:800;font-size:.9rem;}
+  .about-visual{background:linear-gradient(160deg,var(--navy),var(--charcoal));border-radius:24px;padding:38px;color:#fff;box-shadow:var(--shadow);}
+  .about-visual h3{color:var(--cyan);margin:0 0 6px;font-size:1rem;letter-spacing:2px;text-transform:uppercase;}
+  .about-visual .big{font-size:2.6rem;font-weight:800;font-family:'Poppins';line-height:1.1;margin:0 0 10px;}
+  .about-visual p{color:#C0D0E0;margin:0;}
+
+  /* ---------- Services ---------- */
+  #services{background:var(--mist);}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;text-align:left;cursor:pointer;width:100%;font:inherit;color:inherit;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s;
+    display:flex;flex-direction:column;gap:12px;
+  }
+  .card:hover,.card:focus-visible{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--cyan);}
+  .card .ic{width:52px;height:52px;border-radius:14px;background:var(--navy);color:var(--cyan);display:grid;place-items:center;}
+  .card h3{margin:0;font-size:1.16rem;color:var(--navy);}
+  .card p{margin:0;color:var(--slate);font-size:.96rem;}
+  .card .more{margin-top:auto;color:var(--cyan-ink);font-weight:700;font-size:.9rem;}
+
+  /* ---------- Testimonials ---------- */
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .quote{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);}
+  .quote .stars{color:var(--orange);letter-spacing:2px;margin-bottom:10px;}
+  .quote p{font-size:1rem;color:var(--ink);margin:0 0 20px;}
+  .who{display:flex;align-items:center;gap:12px;}
+  .who .av{width:44px;height:44px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-weight:800;}
+  .who b{display:block;color:var(--navy);}
+  .who small{color:var(--slate);}
+
+  /* ---------- Pricing / Calculator ---------- */
+  #pricing{background:linear-gradient(160deg,var(--navy),var(--charcoal));color:#fff;}
+  #pricing .section-title{color:#fff;}
+  #pricing .section-lead{color:#B8C7D8;}
+  .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:stretch;}
+  .calc,.plan{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:34px;}
+  .calc h3,.plan h3{margin:0 0 18px;font-size:1.3rem;}
+  .field-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.12);}
+  .field-row label{font-weight:500;color:#DCE7F2;}
+  .field-row small{display:block;color:#93A8BD;font-weight:400;font-size:.82rem;}
+  select,input[type=number]{
+    background:#fff;border:0;border-radius:8px;padding:9px 12px;font:inherit;color:var(--ink);min-width:120px;
+  }
+  .switch{display:inline-flex;align-items:center;gap:10px;cursor:pointer;}
+  .switch input{width:20px;height:20px;accent-color:var(--orange);cursor:pointer;}
+  .total{margin-top:24px;background:var(--orange);color:var(--navy);border-radius:16px;padding:22px 26px;display:flex;justify-content:space-between;align-items:center;}
+  .total span{font-weight:600;}
+  .total b{font-family:'Poppins';font-size:2.1rem;font-weight:800;}
+  .plan ul{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:12px;}
+  .plan li{display:flex;gap:10px;color:#DCE7F2;}
+  .plan li::before{content:"✓";color:var(--cyan);font-weight:800;}
+  .plan .from{font-size:.9rem;color:#93A8BD;}
+  .plan .amt{font-family:'Poppins';font-size:2.6rem;font-weight:800;margin:2px 0 18px;}
+
+  /* ---------- Contact ---------- */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start;}
+  .contact-info h3{color:var(--navy);font-size:1.4rem;margin:0 0 8px;}
+  .contact-info p{color:var(--slate);}
+  .contact-info .line{display:flex;gap:14px;align-items:center;margin:18px 0;}
+  .contact-info .line .ic{width:44px;height:44px;border-radius:12px;background:var(--mist);color:var(--cyan-ink);display:grid;place-items:center;flex:none;}
+  form .grp{margin-bottom:20px;}
+  form label{display:block;font-weight:600;color:var(--navy);margin-bottom:7px;font-size:.95rem;}
+  form input,form textarea{
+    width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:10px;
+    font:inherit;color:var(--ink);background:#fff;transition:border-color .2s;
+  }
+  form input:focus,form textarea:focus{border-color:var(--cyan);outline:none;box-shadow:0 0 0 3px rgba(0,212,224,.18);}
+  form textarea{resize:vertical;min-height:130px;}
+  .err{color:#C0392B;font-size:.85rem;margin-top:6px;display:none;}
+  .grp.invalid input,.grp.invalid textarea{border-color:#C0392B;}
+  .grp.invalid .err{display:block;}
+  .form-note{padding:16px 18px;border-radius:12px;background:#E9F9F1;color:#0E7A46;font-weight:600;margin-top:8px;display:none;}
+  .form-note.show{display:block;}
+
+  /* ---------- Footer ---------- */
+  footer.site{background:var(--navy);color:#B8C7D8;padding:56px 0 26px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px;}
+  footer.site h4{color:#fff;font-family:'Poppins';font-size:1rem;margin:0 0 16px;}
+  footer.site a{display:block;color:#B8C7D8;text-decoration:none;padding:5px 0;font-size:.94rem;}
+  footer.site a:hover{color:var(--cyan);}
+  .foot-brand{display:flex;align-items:center;gap:12px;color:#fff;font-family:'Poppins';font-weight:700;margin-bottom:14px;}
+  .foot-brand img{width:40px;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.86rem;color:#8DA2B8;}
+  .disclaimer{max-width:520px;font-size:.82rem;color:#7C90A6;margin-top:10px;}
+
+  /* ---------- Chat widget ---------- */
+  .chat-fab{
+    position:fixed;bottom:24px;right:24px;z-index:60;width:62px;height:62px;border-radius:50%;
+    background:var(--orange);color:var(--navy);border:0;cursor:pointer;box-shadow:0 12px 30px rgba(255,122,0,.4);
+    display:grid;place-items:center;transition:transform .2s;
+  }
+  .chat-fab:hover{transform:scale(1.06);}
+  .chat-modal{
+    position:fixed;bottom:100px;right:24px;z-index:60;width:340px;max-width:calc(100vw - 32px);
+    background:#fff;border-radius:18px;box-shadow:var(--shadow-lg);overflow:hidden;
+    transform:translateY(20px) scale(.96);opacity:0;pointer-events:none;transition:.2s;
+  }
+  .chat-modal.open{transform:none;opacity:1;pointer-events:auto;}
+  .chat-head{background:var(--navy);color:#fff;padding:16px 18px;display:flex;align-items:center;gap:12px;}
+  .chat-head .av{width:40px;height:40px;border-radius:50%;background:var(--cyan);color:var(--navy);display:grid;place-items:center;font-weight:800;}
+  .chat-head b{display:block;font-family:'Poppins';}
+  .chat-head small{color:#9DE9F0;}
+  .chat-head .status{width:9px;height:9px;border-radius:50%;background:#2ECC71;display:inline-block;margin-right:5px;}
+  .chat-close{margin-left:auto;background:transparent;border:0;color:#fff;font-size:1.4rem;cursor:pointer;line-height:1;}
+  .chat-body{padding:18px;height:230px;overflow-y:auto;background:var(--mist);display:flex;flex-direction:column;gap:10px;}
+  .bubble{max-width:80%;padding:10px 14px;border-radius:14px;font-size:.92rem;}
+  .bubble.bot{background:#fff;border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px;}
+  .bubble.me{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px;}
+  .chat-input{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line);background:#fff;}
+  .chat-input input{flex:1;border:1.5px solid var(--line);border-radius:24px;padding:10px 14px;font:inherit;}
+  .chat-input button{background:var(--cyan);border:0;border-radius:50%;width:42px;height:42px;cursor:pointer;color:var(--navy);font-weight:800;flex:none;}
+
+  .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  .skip-link{position:absolute;left:-999px;top:0;background:var(--orange);color:var(--navy);padding:10px 16px;border-radius:0 0 8px 0;z-index:100;font-weight:700;}
+  .skip-link:focus{left:0;}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid,.about-grid,.price-grid,.contact-grid{grid-template-columns:1fr;gap:38px;}
+    .cards,.quotes{grid-template-columns:repeat(2,1fr);}
+    .foot-grid{grid-template-columns:1fr 1fr;}
+    .hero::after{display:none;}
+  }
+  @media (max-width:680px){
+    .nav-links{
+      position:absolute;top:70px;left:0;right:0;background:var(--navy);flex-direction:column;
+      align-items:stretch;padding:14px 24px 22px;gap:4px;border-bottom:1px solid rgba(255,255,255,.12);
+      transform:translateY(-140%);transition:transform .3s;
+    }
+    .nav-links.open{transform:none;}
+    .nav-links a{padding:12px;}
+    .nav-links .btn{margin:8px 0 0;justify-content:center;}
+    .nav-toggle{display:block;}
+    .cards,.quotes,.foot-grid{grid-template-columns:1fr;}
+    .hero-stats{flex-wrap:wrap;gap:22px;}
+    section{padding:64px 0;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important;transition:none!important;}
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<!-- ================= HEADER / NAV ================= -->
+<header class="site">
+  <nav class="nav" aria-label="Primary">
+    <a href="#top" class="brand">
+      <img src="assets/logo-mark.svg" alt="Ace Academic Solutions logo">
+      <span>Ace <b>Academic</b></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#contact" class="btn btn-primary">Start Learning Today</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ================= HERO ================= -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" style="color:var(--cyan)">Academic support, done right</p>
+      <h1 id="hero-title">Stuck? <span class="hl">We can help.</span></h1>
+      <p class="lead">Feeling overwhelmed with coursework? Ace Academic Solutions pairs you with professional instructors for tutoring, study coaching, practice assessments, and personalized learning support — so you learn the material and pass with confidence.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Start Learning Today</a>
+        <a href="#services" class="btn btn-ghost">Explore Services</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12k+</b><span>Students coached</span></div>
+        <div><b>94%</b><span>Pass-rate improvement</span></div>
+        <div><b>4.9/5</b><span>Average rating</span></div>
+      </div>
+    </div>
+    <aside class="hero-card" aria-label="How it works">
+      <h3>How it works</h3>
+      <p>Three simple steps to steady, measurable progress.</p>
+      <div class="mini-row"><span class="dot">1</span><div><b>Tell us your goal</b><small>Course, exam, or skill</small></div></div>
+      <div class="mini-row"><span class="dot">2</span><div><b>Get matched</b><small>A vetted instructor in your subject</small></div></div>
+      <div class="mini-row"><span class="dot">3</span><div><b>Learn &amp; track</b><small>Weekly sessions and progress checks</small></div></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= TRUST BAR ================= -->
+<div class="trust">
+  <div class="wrap">
+    <span>Trusted by learners at <b>community colleges</b>, <b>universities</b> &amp; <b>adult-education programs</b></span>
+    <span>•</span><span><b>100%</b> legitimate academic support</span>
+    <span>•</span><span>Flexible scheduling</span>
+  </div>
+</div>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div>
+      <p class="eyebrow">About us</p>
+      <h2 class="section-title" id="about-title">Coaching that builds real understanding</h2>
+      <p class="section-lead" style="margin-bottom:0">We're an education-first team of tutors and academic coaches. Our job is to help <em>you</em> master the material — not to do it for you. Every session is built around your goals, your pace, and honest, ethical learning.</p>
+      <ul>
+        <li><span class="check">✓</span><div><b>Student-centered learning.</b> Sessions adapt to how you learn best.</div></li>
+        <li><span class="check">✓</span><div><b>Professional instructors.</b> Subject-matter experts, vetted and reviewed.</div></li>
+        <li><span class="check">✓</span><div><b>Academic integrity.</b> We coach, tutor, and prepare — always ethically.</div></li>
+      </ul>
+    </div>
+    <div class="about-visual">
+      <h3>Our mission</h3>
+      <p class="big">Confidence through mastery.</p>
+      <p>We believe every student can succeed with the right support. That means teaching the "why" behind the answer, building durable study habits, and celebrating progress you can measure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <p class="eyebrow">What we offer</p>
+    <h2 class="section-title" id="services-title">Services built around your goals</h2>
+    <p class="section-lead">Pick a focus area to see how we help. Every card opens a quick overview — tap any service to learn more.</p>
+    <div class="cards" id="serviceCards">
+      <!-- cards injected by JS for clean data-driven markup; fallback below -->
+    </div>
+  </div>
+</section>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section id="testimonials" style="background:#fff" aria-labelledby="test-title">
+  <div class="wrap">
+    <p class="eyebrow">Testimonials</p>
+    <h2 class="section-title" id="test-title">Students who found their footing</h2>
+    <p class="section-lead">Real results from learners who put in the work with the right support.</p>
+    <div class="quotes">
+      <figure class="quote">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote><p>"My study coach helped me build a plan I could actually stick to. I went from failing quizzes to a solid B in one semester."</p></blockquote>
+        <figcaption class="who"><span class="av">MR</span><div><b>Maria R.</b><small>Nursing student</small></div></figcaption>
+      </figure>
+      <figure class="quote">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote><p>"The GED prep sessions broke everything into small steps. I passed all four subjects on my first try."</p></blockquote>
+        <figcaption class="who"><span class="av">DT</span><div><b>Darnell T.</b><small>GED candidate</small></div></figcaption>
+      </figure>
+      <figure class="quote">
+        <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+        <blockquote><p>"Practice assessments showed me exactly where I was weak. My tutor turned those gaps into my strongest topics."</p></blockquote>
+        <figcaption class="who"><span class="av">SK</span><div><b>Sofia K.</b><small>Chemistry major</small></div></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PRICING / CALCULATOR ================= -->
+<section id="pricing" aria-labelledby="pricing-title">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--cyan)">Pricing</p>
+    <h2 class="section-title" id="pricing-title">Simple, transparent pricing</h2>
+    <p class="section-lead">Start with our core package and build an estimate in real time.</p>
+    <div class="price-grid">
+
+      <!-- Calculator -->
+      <div class="calc">
+        <h3>Estimate your package</h3>
+        <div class="field-row">
+          <label for="pkg">Base package<small>Core tutoring &amp; coaching bundle</small></label>
+          <span style="font-family:'Poppins';font-weight:800;font-size:1.3rem;color:var(--cyan)">$499</span>
+        </div>
+        <div class="field-row">
+          <label for="sessions">Extra sessions<small>Add 1-hour sessions ($60 each)</small></label>
+          <input type="number" id="sessions" min="0" max="20" value="0" aria-label="Number of extra sessions">
+        </div>
+        <div class="field-row">
+          <label class="switch" for="urgent">
+            <input type="checkbox" id="urgent">
+            <span>Urgent 24-Hour Support<small>Adds a 20% rush fee</small></span>
+          </label>
+        </div>
+        <div class="total" role="status" aria-live="polite">
+          <span>Estimated total</span>
+          <b id="totalPrice">$499.00</b>
+        </div>
+        <p id="rushNote" style="color:#93A8BD;font-size:.85rem;margin:12px 0 0;display:none">Includes a 20% urgent-support rush fee.</p>
+      </div>
+
+      <!-- Plan summary -->
+      <div class="plan">
+        <h3>Core Success Package</h3>
+        <p class="from">Everything you need to get unstuck</p>
+        <div class="amt">$499</div>
+        <ul>
+          <li>4 one-on-one tutoring sessions</li>
+          <li>Personalized study plan</li>
+          <li>2 practice assessments with review</li>
+          <li>Progress tracking &amp; check-ins</li>
+          <li>Message support between sessions</li>
+        </ul>
+        <a href="#contact" class="btn btn-cyan">Start Learning Today</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" style="background:var(--mist)" aria-labelledby="contact-title">
+  <div class="wrap">
+    <p class="eyebrow">Get in touch</p>
+    <h2 class="section-title" id="contact-title">Ready to get unstuck?</h2>
+    <p class="section-lead">Send us a message and we'll match you with the right instructor within one business day.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Talk to a learning advisor</h3>
+        <p>We're here to answer questions and help you choose the right support — no pressure, no obligation.</p>
+        <div class="line"><span class="ic">✉</span><div><b>hello@aceacademicsolutions.com</b><br><small>We reply within 24 hours</small></div></div>
+        <div class="line"><span class="ic">☎</span><div><b>(555) 013-2470</b><br><small>Mon–Fri, 9am–7pm</small></div></div>
+        <div class="line"><span class="ic">⚲</span><div><b>Online &amp; nationwide</b><br><small>Sessions by video or chat</small></div></div>
+      </div>
+
+      <!-- Contact form with JS validation (no HTML form submission) -->
+      <div>
+        <div class="grp" id="grp-name">
+          <label for="name">Full name</label>
+          <input type="text" id="name" autocomplete="name" aria-required="true" aria-describedby="err-name">
+          <p class="err" id="err-name">Please enter your name (at least 2 characters).</p>
+        </div>
+        <div class="grp" id="grp-email">
+          <label for="email">Email address</label>
+          <input type="email" id="email" autocomplete="email" aria-required="true" aria-describedby="err-email">
+          <p class="err" id="err-email">Please enter a valid email address.</p>
+        </div>
+        <div class="grp" id="grp-message">
+          <label for="message">How can we help?</label>
+          <textarea id="message" aria-required="true" aria-describedby="err-message" placeholder="Tell us about your course, exam, or goal…"></textarea>
+          <p class="err" id="err-message">Please enter a message (at least 10 characters).</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="submitBtn">Send message</button>
+        <p class="form-note" id="formNote" role="status" aria-live="polite">✓ Thanks! Your message has been received. A learning advisor will be in touch shortly.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="assets/logo-mark.svg" alt="Ace Academic Solutions logo"> Ace Academic Solutions</div>
+        <p>Legitimate academic support: tutoring, study coaching, and exam prep that helps students learn and succeed — ethically.</p>
+        <p class="disclaimer">Ace Academic Solutions provides tutoring and study support only. We do not complete coursework, take exams, or submit assignments on a student's behalf. All services support the student's own honest learning.</p>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <a href="#services">Tutoring</a>
+        <a href="#services">Study Planning</a>
+        <a href="#services">Practice Assessments</a>
+        <a href="#services">Nursing Exam Prep</a>
+        <a href="#services">GED Preparation</a>
+        <a href="#services">Academic Coaching</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="#about">About</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Support</h4>
+        <a href="#contact">Help Center</a>
+        <a href="#contact">Book a session</a>
+        <a href="#">Academic Integrity Policy</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Ace Academic Solutions. Fictional company created for coursework.</span>
+      <span>Made with responsible AI assistance.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= LIVE CHAT MOCK-UP ================= -->
+<button class="chat-fab" id="chatFab" aria-label="Open support chat" aria-expanded="false" aria-controls="chatModal">💬</button>
+<div class="chat-modal" id="chatModal" role="dialog" aria-modal="false" aria-label="Support chat">
+  <div class="chat-head">
+    <span class="av" aria-hidden="true">A</span>
+    <div><b>Ace Support</b><small><span class="status"></span>Online now</small></div>
+    <button class="chat-close" id="chatClose" aria-label="Close chat">×</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="bubble bot">Hi there! 👋 I'm the Ace support assistant. How can I help you today?</div>
+  </div>
+  <div class="chat-input">
+    <label for="chatInput" class="visually-hidden">Type your message</label>
+    <input type="text" id="chatInput" placeholder="Type a message…" autocomplete="off">
+    <button id="chatSend" aria-label="Send message">➤</button>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   Ace Academic Solutions — interactive features
+   1) Mobile nav   2) Services grid   3) Price calculator
+   4) Contact form validation   5) Live chat mock-up
+   ========================================================= */
+
+/* ---------- Footer year ---------- */
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* ---------- 1) Mobile navigation ---------- */
+const navToggle = document.getElementById('navToggle');
+const navLinks  = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', String(open));
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+});
+navLinks.querySelectorAll('a').forEach(a =>
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.setAttribute('aria-expanded', 'false');
+  })
+);
+
+/* ---------- 2) Services grid (data-driven, clickable cards) ---------- */
+const services = [
+  {icon:'📘', title:'Tutoring', desc:'One-on-one help in your subject, from algebra to anatomy — at your pace.'},
+  {icon:'🗓️', title:'Study Planning', desc:'A realistic, personalized schedule that keeps you on track all term.'},
+  {icon:'📝', title:'Practice Assessments', desc:'Full-length practice tests with detailed review of every question.'},
+  {icon:'🩺', title:'Nursing Exam Preparation', desc:'Targeted NCLEX-style prep: clinical judgment, content review, and rationale.'},
+  {icon:'🎓', title:'GED Preparation', desc:'All four subjects, broken into confident, manageable steps.'},
+  {icon:'🚀', title:'Academic Coaching', desc:'Build habits, focus, and motivation that carry beyond one class.'}
+];
+const cardsWrap = document.getElementById('serviceCards');
+const cardDetails = {
+  'Tutoring':'Weekly sessions matched to your course. Your tutor works through examples with you, checks understanding, and sends practice to reinforce each topic.',
+  'Study Planning':'We map your syllabus, deadlines, and exam dates into a week-by-week plan — then adjust it as you go so nothing sneaks up on you.',
+  'Practice Assessments':'Timed, realistic practice tests followed by a question-by-question review so you know exactly what to study next.',
+  'Nursing Exam Preparation':'Content review plus NCLEX-style question practice with full rationales, focused on clinical judgment and safe, prioritized care.',
+  'GED Preparation':'Reasoning through Language Arts, Math, Science, and Social Studies — diagnostic first, then focused review on your weak spots.',
+  'Academic Coaching':'A coach helps you build durable study habits, manage time and stress, and stay accountable to your goals.'
+};
+services.forEach(s => {
+  const btn = document.createElement('button');
+  btn.className = 'card';
+  btn.setAttribute('aria-label', s.title + ' — learn more');
+  btn.innerHTML =
+    `<span class="ic" aria-hidden="true">${s.icon}</span>
+     <h3>${s.title}</h3>
+     <p>${s.desc}</p>
+     <span class="more">Learn more →</span>`;
+  btn.addEventListener('click', () => openChatWithService(s.title));
+  cardsWrap.appendChild(btn);
+});
+
+/* ---------- 3) Price calculator ---------- */
+const BASE = 499;
+const SESSION_COST = 60;
+const RUSH = 0.20;
+const sessionsInput = document.getElementById('sessions');
+const urgentBox     = document.getElementById('urgent');
+const totalEl       = document.getElementById('totalPrice');
+const rushNote      = document.getElementById('rushNote');
+
+function money(n){ return '$' + n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+function updatePrice(){
+  let sessions = parseInt(sessionsInput.value, 10);
+  if (isNaN(sessions) || sessions < 0) sessions = 0;
+  if (sessions > 20) sessions = 20;
+  sessionsInput.value = sessions;
+
+  let subtotal = BASE + sessions * SESSION_COST;
+  let total = urgentBox.checked ? subtotal * (1 + RUSH) : subtotal;
+
+  totalEl.textContent = money(total);
+  rushNote.style.display = urgentBox.checked ? 'block' : 'none';
+}
+sessionsInput.addEventListener('input', updatePrice);
+urgentBox.addEventListener('change', updatePrice);
+updatePrice();
+
+/* ---------- 4) Contact form validation ---------- */
+const submitBtn = document.getElementById('submitBtn');
+const formNote  = document.getElementById('formNote');
+
+function setValid(id, ok){
+  document.getElementById('grp-' + id).classList.toggle('invalid', !ok);
+  return ok;
+}
+function validEmail(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+
+function validateForm(){
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  const okName = setValid('name', name.length >= 2);
+  const okEmail = setValid('email', validEmail(email));
+  const okMsg = setValid('message', message.length >= 10);
+
+  return okName && okEmail && okMsg;
+}
+submitBtn.addEventListener('click', () => {
+  if (validateForm()){
+    formNote.classList.add('show');
+    ['name','email','message'].forEach(id => document.getElementById(id).value = '');
+    setTimeout(() => formNote.classList.remove('show'), 6000);
+  } else {
+    formNote.classList.remove('show');
+    // move focus to first invalid field for accessibility
+    const firstInvalid = document.querySelector('.grp.invalid input, .grp.invalid textarea');
+    if (firstInvalid) firstInvalid.focus();
+  }
+});
+// live-clear errors as the user fixes them
+['name','email','message'].forEach(id =>
+  document.getElementById(id).addEventListener('input', () => {
+    if (document.getElementById('grp-' + id).classList.contains('invalid')) validateForm();
+  })
+);
+
+/* ---------- 5) Live chat mock-up ---------- */
+const chatFab   = document.getElementById('chatFab');
+const chatModal = document.getElementById('chatModal');
+const chatClose = document.getElementById('chatClose');
+const chatBody  = document.getElementById('chatBody');
+const chatInput = document.getElementById('chatInput');
+const chatSend  = document.getElementById('chatSend');
+
+function toggleChat(open){
+  chatModal.classList.toggle('open', open);
+  chatFab.setAttribute('aria-expanded', String(open));
+  if (open) setTimeout(() => chatInput.focus(), 150);
+}
+chatFab.addEventListener('click', () => toggleChat(!chatModal.classList.contains('open')));
+chatClose.addEventListener('click', () => { toggleChat(false); chatFab.focus(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && chatModal.classList.contains('open')) { toggleChat(false); chatFab.focus(); } });
+
+function addBubble(text, who){
+  const b = document.createElement('div');
+  b.className = 'bubble ' + who;
+  b.textContent = text;
+  chatBody.appendChild(b);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+function botReply(userText){
+  const t = userText.toLowerCase();
+  let reply = "Thanks for reaching out! A learning advisor will follow up by email. In the meantime, you can explore our services above.";
+  if (t.includes('price') || t.includes('cost') || t.includes('how much'))
+    reply = "Our Core Success Package starts at $499. Try the price calculator in the Pricing section to build an estimate!";
+  else if (t.includes('nursing') || t.includes('nclex'))
+    reply = "Our Nursing Exam Prep covers NCLEX-style questions with full rationales and clinical-judgment practice. Want us to match you with a nursing tutor?";
+  else if (t.includes('ged'))
+    reply = "Our GED prep covers all four subjects, starting with a diagnostic to target your weak spots. Happy to get you started!";
+  else if (t.includes('hi') || t.includes('hello') || t.includes('hey'))
+    reply = "Hi! 😊 Ask me about tutoring, pricing, nursing prep, or GED prep — or just tell me your goal.";
+  setTimeout(() => addBubble(reply, 'bot'), 550);
+}
+function sendChat(){
+  const text = chatInput.value.trim();
+  if (!text) return;
+  addBubble(text, 'me');
+  chatInput.value = '';
+  botReply(text);
+}
+chatSend.addEventListener('click', sendChat);
+chatInput.addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
+
+function openChatWithService(name){
+  toggleChat(true);
+  addBubble(`Tell me more about ${name}.`, 'me');
+  botReply(name);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<svg width="728" height="90" viewBox="0 0 728 90" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bbg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0A2540"/>
+      <stop offset="1" stop-color="#1E2A38"/>
+    </linearGradient>
+    <linearGradient id="bmark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00D4E0"/>
+      <stop offset="1" stop-color="#0A2540"/>
+    </linearGradient>
+    <linearGradient id="bcta" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF7A00"/>
+      <stop offset="1" stop-color="#FF9838"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="728" height="90" fill="url(#bbg)"/>
+  <circle cx="728" cy="0" r="70" fill="none" stroke="#00D4E0" stroke-width="2" opacity="0.35"/>
+
+  <!-- logo mark -->
+  <g transform="translate(45,45) scale(0.72)">
+    <g fill="#0A2540">
+      <g id="bt"><rect x="-3.2" y="-34" width="6.4" height="9" rx="1.5"/></g>
+      <use href="#bt" transform="rotate(45)"/><use href="#bt" transform="rotate(90)"/>
+      <use href="#bt" transform="rotate(135)"/><use href="#bt" transform="rotate(180)"/>
+      <use href="#bt" transform="rotate(225)"/><use href="#bt" transform="rotate(270)"/>
+      <use href="#bt" transform="rotate(315)"/>
+    </g>
+    <circle r="28" fill="url(#bmark)"/>
+    <circle r="20" fill="#FFFFFF"/>
+    <g transform="translate(0,-1)">
+      <polygon points="0,-11 17,-3 0,5 -17,-3" fill="#0A2540"/>
+      <path d="M -9 1 L 0 4.7 L 9 1 L 9 8 C 9 11 4.5 13 0 13 C -4.5 13 -9 11 -9 8 Z" fill="#1E2A38"/>
+      <line x1="17" y1="-3" x2="17" y2="9" stroke="#FF7A00" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="17" cy="10.5" r="2.2" fill="#FF7A00"/>
+    </g>
+  </g>
+
+  <!-- headline -->
+  <text x="86" y="40" font-family="'Poppins','Segoe UI',sans-serif" font-size="26" font-weight="800" letter-spacing="-0.5">
+    <tspan fill="#FFFFFF">STUCK? </tspan><tspan fill="#FF7A00">WE CAN HELP.</tspan>
+  </text>
+  <text x="87" y="66" font-family="'Inter','Segoe UI',sans-serif" font-size="13.5" font-weight="500" fill="#C9D6E3">Tutoring &#8226; Study Coaching &#8226; Practice Exams</text>
+
+  <!-- CTA -->
+  <g transform="translate(520,25)">
+    <rect x="0" y="0" width="178" height="40" rx="20" fill="url(#bcta)"/>
+    <text x="89" y="26" text-anchor="middle" font-family="'Poppins','Segoe UI',sans-serif" font-size="15" font-weight="700" fill="#0A2540">Start Learning Today</text>
+  </g>
+</svg>
